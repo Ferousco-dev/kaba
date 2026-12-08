@@ -1,0 +1,40 @@
+{
+  "name": "convo",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "check": "npm run typecheck && node scripts/check.ts",
+    "test": "node --test --test-concurrency=1 \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
+    "types": "wrangler types --strict-vars=false src/worker/worker-configuration.d.ts",
+    "db:migrate:local": "wrangler d1 migrations apply convo --local",
+    "db:migrate:remote": "wrangler d1 migrations apply convo --remote",
+    "deploy": "npm run build && wrangler deploy",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "typecheck": "tsc -p tsconfig.json && tsc -p src/worker/tsconfig.json && tsc -p src/web/tsconfig.json && tsc -p src/web/tsconfig.test.json",
+    "dev:api": "mkdir -p dist && wrangler dev --port 8787 --test-scheduled",
+    "music:upload": "sh scripts/upload-music.sh",
+    "og": "sh scripts/render-og.sh"
+  },
+  "dependencies": {
+    "hono": "^5.0.0",
+    "leaflet": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,14 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+
+# Secret used to hash visitor IP addresses for rate limits. Any long random string. In production: wrangler secret put IP_HASH_SECRET
+IP_HASH_SECRET=change-me-to-a-long-random-string
+
+# Local only: send photo uploads through the local Worker instead of R2 upload links. Never set this in production.
+DEV_LOCAL_UPLOADS=true
+
+# R2 API token (Object Read & Write, this bucket only). Only needed when DEV_LOCAL_UPLOADS is off. In production: wrangler secret put
+R2_ACCESS_KEY_ID=
+R2_SECRET_ACCESS_KEY=
+
+# Local only: the site address on this computer (the live one is in wrangler.jsonc).
+APP_ORIGIN=http://localhost:5173

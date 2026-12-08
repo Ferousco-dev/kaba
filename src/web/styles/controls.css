@@ -1,0 +1,219 @@
+/* Buttons and fields, shaped like Qruify's. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--button-height);
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), transform 120ms var(--ease), opacity 160ms;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.button--primary {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.button--secondary {
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: var(--icon-button);
+  height: var(--icon-button);
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+
+.icon-button:hover {
+  background: var(--surface-hover);
+}
+
+.field {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-field);
+  background: var(--surface);
+  font-size: 17px;
+  line-height: 1.4;
+  resize: none;
+  transition: border-color 160ms;
+}
+
+.field::placeholder {
+  color: var(--faint);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.field-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-optional {
+  color: var(--faint);
+  font-weight: 450;
+}
+
+.field-error,
+.form-error {
+  margin: 8px 4px 0;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.form-error {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-field);
+  background: hsl(357 82% 66% / 0.12);
+}
+
+/*
+ * open-circle's texture button (cult-ui): a 1px rim that fades from light to dark around a
+ * dark gradient face. The Add button gets a 3px ring standing in for open-circle's metal edge.
+ */
+.texture {
+  display: inline-flex;
+  flex: none;
+  padding: 1px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0.05));
+  box-shadow: var(--float-shadow);
+  color: rgb(255 255 255 / 0.9);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.texture-face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, #404040, #171717);
+  font-weight: 500;
+  transition: background 300ms var(--ease);
+}
+
+.texture:hover .texture-face {
+  background: linear-gradient(to bottom, #525252, #262626);
+}
+
+.texture:active .texture-face {
+  background: linear-gradient(to bottom, #262626, #171717);
+}
+
+.texture--icon {
+  background: rgb(82 82 82 / 0.5);
+}
+
+.texture--icon .texture-face {
+  width: var(--icon-button);
+  height: var(--icon-button);
+  background: linear-gradient(to bottom, #262626, rgb(64 64 64 / 0.5)), #0d0d0f;
+}
+
+.texture--icon:hover .texture-face {
+  background: linear-gradient(to bottom, #404040, #262626);
+}
+
+.texture--on {
+  color: var(--accent);
+}
+
+.texture--metal {
+  padding: 3px;
+  background: conic-gradient(from 210deg, #d9dde3, #7c8494, #f4f7fb, #8fb4e8, #5a6270, #e8d9c8, #d9dde3);
+}
+
+.texture--metal .texture-face {
+  height: 50px;
+  padding: 0 24px 0 20px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 560px) {
+  .button {
+    font-size: 16px;
+    padding: 0 20px;
+  }
+
+
+  .field {
+    padding: 13px 14px;
+    font-size: 16px;
+  }
+
+  .texture--metal {
+    padding: 2px;
+  }
+
+  .texture--metal .texture-face {
+    height: 40px;
+    gap: 6px;
+    padding: 0 18px 0 14px;
+    font-size: 15px;
+  }
+
+  .texture--metal svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .texture--icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
