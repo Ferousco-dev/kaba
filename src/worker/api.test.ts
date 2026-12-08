@@ -394,9 +394,11 @@ function metaContent(html: string, key: string): string | null {
   return new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`).exec(html)?.[1] ?? null;
 }
 
-test("a shared place's link preview shows its note and time left", async () => {
+const SENATE = { latitude: 7.5184, longitude: 4.5239 };
+
+test("a shared place's link preview names the spot, with its note and time left", async () => {
   const h = setup();
-  const { listing } = (await (await h.post("/api/listings", { ...LAGOS, note: "Food dey Road 2 side, rush go" })).json()) as ListingResponse;
+  const { listing } = (await (await h.post("/api/listings", { ...SENATE, note: "Food dey Road 2 side, rush go" })).json()) as ListingResponse;
   h.deps.clock.now += 12 * 60_000;
 
   const res = await h.call(`/p/${listing.token}`);
@@ -404,12 +406,12 @@ test("a shared place's link preview shows its note and time left", async () => {
   assert.match(res.headers.get("content-type") ?? "", /text\/html/);
   assert.ok(res.headers.get("content-security-policy")?.includes("frame-ancestors 'none'"));
   const html = await res.text();
-  assert.equal(metaContent(html, "og:title"), "Food dey Road 2 side, rush go");
-  assert.equal(metaContent(html, "og:description"), "Gone in 48 min. Tap to see the spot on the map.");
+  assert.equal(metaContent(html, "og:title"), "Plug dey at Senate Building");
+  assert.equal(metaContent(html, "og:description"), "&quot;Food dey Road 2 side, rush go&quot; Gone in 48 min. Tap to see the spot on the map.");
   assert.equal(metaContent(html, "og:url"), `${TEST_ORIGIN}/p/${listing.token}`);
   assert.equal(metaContent(html, "og:image"), `${TEST_ORIGIN}/og-image.png`);
   assert.equal(metaContent(html, "og:image:width"), "1200");
-  assert.match(html, /<title>Food dey Road 2 side, rush go<\/title>/);
+  assert.match(html, /<title>Plug dey at Senate Building<\/title>/);
 });
 
 test("a shared place with a photo uses the photo as its preview", async () => {
@@ -422,7 +424,53 @@ test("a shared place with a photo uses the photo as its preview", async () => {
   const html = await (await h.call(`/p/${listing.token}`)).text();
   assert.equal(metaContent(html, "og:image"), `${TEST_ORIGIN}/api/listings/${listing.token}/photo?size=full`);
   assert.equal(metaContent(html, "og:image:width"), null, "a photo's size isn't fixed");
-  assert.equal(metaContent(html, "og:title"), "Rice dey share for OAU convo");
+  assert.equal(metaContent(html, "og:title"), "Plug dey here");
+});
+
+function putCard(h: Harness, token: string, body: Uint8Array, ip?: string) {
+  return h.call(`/api/listings/${token}/card`, {
+    method: "PUT",
+    body,
+    headers: { "content-type": "image/jpeg", origin: TEST_ORIGIN },
+    ...(ip ? { ip } : {}),
+  });
+}
+
+test("the person who added a pin can give it a share card, and the preview uses it", async () => {
+  const h = setup();
+  const { listing } = (await (await h.post("/api/listings", SENATE)).json()) as ListingResponse;
+  const card = jpegBytes(40_000);
+
+  assert.equal((await putCard(h, listing.token, card)).status, 204);
+  const html = await (await h.call(`/p/${listing.token}`)).text();
+  assert.equal(metaContent(html, "og:image"), `${TEST_ORIGIN}/api/listings/${listing.token}/card`);
+  assert.equal(metaContent(html, "og:image:width"), "1200");
+
+  const served = await h.call(`/api/listings/${listing.token}/card`);
+  assert.equal(served.status, 200);
+  assert.equal(served.headers.get("content-type"), "image/jpeg");
+  assert.deepEqual(new Uint8Array(await served.arrayBuffer()), card);
+});
+
+test("only the person who added the pin, soon after, with a real image, can set its card", async () => {
+  const h = setup();
+  const { listing } = (await (await h.post("/api/listings", SENATE)).json()) as ListingResponse;
+  assert.equal((await putCard(h, listing.token, jpegBytes(1000), "198.51.100.9")).status, 403, "someone else");
+  assert.equal((await putCard(h, listing.token, new TextEncoder().encode("<svg>hi</svg>"))).status, 422, "not an image");
+  assert.equal((await putCard(h, listing.token, jpegBytes(300 * 1024))).status, 413, "too big");
+  assert.equal((await putCard(h, "AAAAAAAAAAAAAAAAAAAAAA", jpegBytes(1000))).status, 404, "unknown pin");
+  h.deps.clock.now += 11 * 60_000;
+  assert.equal((await putCard(h, listing.token, jpegBytes(1000))).status, 403, "too late");
+  assert.equal((await h.call(`/api/listings/${listing.token}/card`)).status, 404, "nothing was stored");
+});
+
+test("a pin's share card is removed when the pin expires", async () => {
+  const h = setup();
+  const { listing } = (await (await h.post("/api/listings", SENATE)).json()) as ListingResponse;
+  await putCard(h, listing.token, jpegBytes(1000));
+  h.deps.clock.now = listing.expiresAt;
+  await runCleanup(h.deps);
+  assert.equal(await h.deps.photos.stat(`cards/${listing.token}`), null);
 });
 
 test("an ended or unknown place still opens the app with a plain preview", async () => {
@@ -442,5 +490,5 @@ test("a note can't break out of the share tags", async () => {
   const { listing } = (await (await h.post("/api/listings", { ...LAGOS, note })).json()) as ListingResponse;
   const html = await (await h.call(`/p/${listing.token}`)).text();
   assert.ok(!html.includes("<script>alert"));
-  assert.equal(metaContent(html, "og:title"), "&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt; &amp; co");
+  assert.equal(metaContent(html, "og:description"), "&quot;&quot;&gt;&lt;script&gt;alert(1)&lt;/script&gt; &amp; co&quot; Gone in 60 min. Tap to see the spot on the map.");
 });

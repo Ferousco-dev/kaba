@@ -12,6 +12,7 @@ const ERRORS = {
   request_too_large: [413, "That's too big to send."],
   origin_not_allowed: [403, "Open the app and try again."],
   not_found: [404, "This place has expired."],
+  not_yours: [403, "Only who added it can do that."],
   upload_missing: [409, "Photo didn't upload. Try again."],
   photo_unreadable: [422, "Can't use that photo. Try another."],
   too_many_requests: [429, "Slow down a little. Try again soon."],

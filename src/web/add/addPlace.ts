@@ -1,5 +1,6 @@
 import type { PublicListing } from "../../shared/api.ts";
 import { createListing, startUpload, uploadPhoto } from "../api.ts";
+import { sendCard } from "../share/card.ts";
 import type { CompressedPhoto } from "./compress.ts";
 import type { Position } from "./position.ts";
 
@@ -17,7 +18,7 @@ export async function addPlace(input: AddInput, onStep: (step: AddStep) => void)
 
   if (!input.photo) {
     onStep("saving");
-    return createListing(base);
+    return withCard(await createListing(base));
   }
 
   onStep("uploading");
@@ -26,5 +27,11 @@ export async function addPlace(input: AddInput, onStep: (step: AddStep) => void)
   await Promise.all([uploadPhoto(upload.photo, photo.photo), uploadPhoto(upload.thumb, photo.thumb)]);
 
   onStep("saving");
-  return createListing({ ...base, uploadId: upload.uploadId });
+  return withCard(await createListing({ ...base, uploadId: upload.uploadId }));
+}
+
+/** Starts the share card in the background; adding the place never waits for it. */
+function withCard(listing: PublicListing): PublicListing {
+  void sendCard(listing.token, listing.latitude, listing.longitude);
+  return listing;
 }

@@ -6,6 +6,7 @@ import { AppError, errorResponse } from "./modules/shared/errors.ts";
 import { apiHeaders, identifyVisitor } from "./modules/shared/http.ts";
 import { logError, runWithRequestId } from "./modules/shared/log.ts";
 import { musicRoutes } from "./modules/music/routes.ts";
+import { cardRoutes } from "./modules/share/card.ts";
 import { shareRoutes } from "./modules/share/routes.ts";
 import { uploadRoutes } from "./modules/uploads/routes.ts";
 
@@ -29,6 +30,7 @@ export function createApp(getDeps: (bindings: unknown) => AppDeps) {
   app.route("/api", uploadRoutes);
   app.route("/api", listingRoutes);
   app.route("/api", musicRoutes);
+  app.route("/api", cardRoutes);
   app.route("/", shareRoutes);
 
   app.notFound((c) => errorResponse(c, "not_found"));

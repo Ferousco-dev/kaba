@@ -19,3 +19,8 @@ export type PhotoSize = (typeof PHOTO_SIZES)[number];
 export function isPhotoType(value: unknown): value is PhotoType {
   return typeof value === "string" && (PHOTO_TYPES as readonly string[]).includes(value);
 }
+
+/** The share card a phone draws for its new pin (src/web/share/card.ts): 1200x630 JPEG or WebP. */
+export const CARD_MAX_BYTES = 250 * 1024;
+/** Only the person who added the pin, and only soon after, can give it a card. */
+export const CARD_WINDOW_MS = 10 * 60 * 1000;
