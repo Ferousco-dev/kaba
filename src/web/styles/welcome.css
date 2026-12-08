@@ -1,0 +1,74 @@
+.welcome .sheet-title {
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.welcome-lead {
+  margin: 0 0 22px;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+.welcome-lead span {
+  color: var(--muted);
+  font-weight: 450;
+}
+
+.welcome-steps {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+}
+
+.welcome-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-2);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.welcome-step-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .welcome .sheet-title {
+    font-size: 26px;
+  }
+
+  .welcome-lead {
+    margin-bottom: 18px;
+    font-size: 16px;
+  }
+
+  .welcome-steps {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .welcome-steps li {
+    font-size: 14px;
+  }
+
+  .welcome-step-icon {
+    width: 30px;
+    height: 30px;
+  }
+}

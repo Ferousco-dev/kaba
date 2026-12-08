@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  Source for the share image (1200x630): the artwork in og-source.webp with our headline.
+  The old headline is covered, the new one is written, then the three floating cards are
+  cut from the artwork and laid back on top. Render with: npm run og
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Kaba share image</title>
+  <style>
+    @font-face { font-family: "Aspekta"; font-weight: 100 900; src: url("../public/fonts/AspektaVF.woff2") format("woff2"); }
+    html, body { margin: 0; }
+    body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: url("og-source.webp"); }
+    .layer { position: absolute; inset: 0; }
+    .cover { position: absolute; left: 150px; right: 150px; top: 150px; height: 330px; background: var(--bg, #111); }
+    .card { background: url("og-source.webp"); }
+    .strength { clip-path: polygon(var(--strength)); }
+    .weight { clip-path: polygon(var(--weight)); }
+    .fancy { clip-path: polygon(var(--fancy)); }
+    :root {
+      --strength: 543px 110px, 793px 121px, 794px 182px, 541px 175px;
+      --weight: 150px 388px, 431px 437px, 420px 526px, 136px 478px;
+      --fancy: 758px 452px, 990px 405px, 1003px 474px, 771px 521px;
+    }
+    h1 {
+      position: absolute; left: 0; right: 0; top: 168px; margin: 0; text-align: center;
+      font-family: "Aspekta", sans-serif; font-weight: 500; font-size: 84px; line-height: 84px;
+      letter-spacing: -0.035em; word-spacing: 0.1em; color: #fff; -webkit-font-smoothing: antialiased;
+    }
+    .pixel { display: inline-block; vertical-align: -18px; margin: 0 4px 0 10px; }
+    .serif { font-family: "Georgia", serif; font-style: italic; color: #2ad4f0; font-weight: 400; letter-spacing: -0.03em; }
+    .script { font-family: "Bradley Hand", cursive; font-weight: 700; color: #e46ce0; font-size: 82px; letter-spacing: -0.03em; }
+    .nudge { position: relative; left: -34px; }
+    .patch { position: absolute; border-radius: 50%; filter: blur(7px); }
+    .glass { position: absolute; inset: 0; filter: blur(9px); opacity: .45; }
+    .glass h1 { top: 168px; }
+    .blank h1 { visibility: hidden; }
+    body.debug .card { outline: none; }
+    body.debug .layer.card { opacity: .7; }
+  </style>
+</head>
+<body>
+  <!-- og.html#blank hides the words, for the per-place share card background. -->
+  <script>if (location.hash === "#blank") document.documentElement.classList.add("blank");</script>
+  <div class="cover"></div>
+  <h1>Drop a <svg class="pixel" width="135" height="81" viewBox="0 0 135 81" fill="#f2e15a" aria-label="pin"><rect x="0" y="18" width="9" height="9"/><rect x="9" y="18" width="9" height="9"/><rect x="18" y="18" width="9" height="9"/><rect x="27" y="18" width="9" height="9"/><rect x="36" y="18" width="9" height="9"/><rect x="0" y="27" width="9" height="9"/><rect x="45" y="27" width="9" height="9"/><rect x="0" y="36" width="9" height="9"/><rect x="45" y="36" width="9" height="9"/><rect x="0" y="45" width="9" height="9"/><rect x="45" y="45" width="9" height="9"/><rect x="0" y="54" width="9" height="9"/><rect x="9" y="54" width="9" height="9"/><rect x="18" y="54" width="9" height="9"/><rect x="27" y="54" width="9" height="9"/><rect x="36" y="54" width="9" height="9"/><rect x="0" y="63" width="9" height="9"/><rect x="0" y="72" width="9" height="9"/><rect x="63" y="0" width="9" height="9"/><rect x="63" y="18" width="9" height="9"/><rect x="63" y="27" width="9" height="9"/><rect x="63" y="36" width="9" height="9"/><rect x="63" y="45" width="9" height="9"/><rect x="63" y="54" width="9" height="9"/><rect x="81" y="18" width="9" height="9"/><rect x="90" y="18" width="9" height="9"/><rect x="99" y="18" width="9" height="9"/><rect x="108" y="18" width="9" height="9"/><rect x="117" y="18" width="9" height="9"/><rect x="81" y="27" width="9" height="9"/><rect x="126" y="27" width="9" height="9"/><rect x="81" y="36" width="9" height="9"/><rect x="126" y="36" width="9" height="9"/><rect x="81" y="45" width="9" height="9"/><rect x="126" y="45" width="9" height="9"/><rect x="81" y="54" width="9" height="9"/><rect x="126" y="54" width="9" height="9"/></svg>,<br />start the <span class="serif">convo</span>,<br /><span class="nudge">find your <span class="script">rice plug</span></span></h1>
+  <div class="layer card strength"></div>
+  <div class="layer card weight"></div>
+  <div class="layer card fancy"></div>
+  <div class="layer strength">
+    <div class="patch" style="left:572px;top:156px;width:70px;height:44px;background:#262626"></div>
+    <div class="patch" style="left:532px;top:172px;width:40px;height:22px;background:#111"></div>
+    <div class="patch" style="left:768px;top:174px;width:40px;height:24px;background:#111"></div>
+  </div>
+  <div class="layer weight">
+    <div class="patch" style="left:296px;top:400px;width:124px;height:52px;background:#0b0b0b"></div>
+  </div>
+  <div class="layer fancy">
+    <div class="patch" style="left:818px;top:418px;width:62px;height:40px;background:#0a0a0a"></div>
+  </div>
+  <div class="layer weight"><div class="glass"><h1>Drop a <svg class="pixel" width="135" height="81" viewBox="0 0 135 81" fill="#f2e15a" aria-label="pin"><rect x="0" y="18" width="9" height="9"/><rect x="9" y="18" width="9" height="9"/><rect x="18" y="18" width="9" height="9"/><rect x="27" y="18" width="9" height="9"/><rect x="36" y="18" width="9" height="9"/><rect x="0" y="27" width="9" height="9"/><rect x="45" y="27" width="9" height="9"/><rect x="0" y="36" width="9" height="9"/><rect x="45" y="36" width="9" height="9"/><rect x="0" y="45" width="9" height="9"/><rect x="45" y="45" width="9" height="9"/><rect x="0" y="54" width="9" height="9"/><rect x="9" y="54" width="9" height="9"/><rect x="18" y="54" width="9" height="9"/><rect x="27" y="54" width="9" height="9"/><rect x="36" y="54" width="9" height="9"/><rect x="0" y="63" width="9" height="9"/><rect x="0" y="72" width="9" height="9"/><rect x="63" y="0" width="9" height="9"/><rect x="63" y="18" width="9" height="9"/><rect x="63" y="27" width="9" height="9"/><rect x="63" y="36" width="9" height="9"/><rect x="63" y="45" width="9" height="9"/><rect x="63" y="54" width="9" height="9"/><rect x="81" y="18" width="9" height="9"/><rect x="90" y="18" width="9" height="9"/><rect x="99" y="18" width="9" height="9"/><rect x="108" y="18" width="9" height="9"/><rect x="117" y="18" width="9" height="9"/><rect x="81" y="27" width="9" height="9"/><rect x="126" y="27" width="9" height="9"/><rect x="81" y="36" width="9" height="9"/><rect x="126" y="36" width="9" height="9"/><rect x="81" y="45" width="9" height="9"/><rect x="126" y="45" width="9" height="9"/><rect x="81" y="54" width="9" height="9"/><rect x="126" y="54" width="9" height="9"/></svg>,<br />start the <span class="serif">convo</span>,<br /><span class="nudge">find your <span class="script">rice plug</span></span></h1></div></div>
+  <div class="layer fancy"><div class="glass"><h1>Drop a <svg class="pixel" width="135" height="81" viewBox="0 0 135 81" fill="#f2e15a" aria-label="pin"><rect x="0" y="18" width="9" height="9"/><rect x="9" y="18" width="9" height="9"/><rect x="18" y="18" width="9" height="9"/><rect x="27" y="18" width="9" height="9"/><rect x="36" y="18" width="9" height="9"/><rect x="0" y="27" width="9" height="9"/><rect x="45" y="27" width="9" height="9"/><rect x="0" y="36" width="9" height="9"/><rect x="45" y="36" width="9" height="9"/><rect x="0" y="45" width="9" height="9"/><rect x="45" y="45" width="9" height="9"/><rect x="0" y="54" width="9" height="9"/><rect x="9" y="54" width="9" height="9"/><rect x="18" y="54" width="9" height="9"/><rect x="27" y="54" width="9" height="9"/><rect x="36" y="54" width="9" height="9"/><rect x="0" y="63" width="9" height="9"/><rect x="0" y="72" width="9" height="9"/><rect x="63" y="0" width="9" height="9"/><rect x="63" y="18" width="9" height="9"/><rect x="63" y="27" width="9" height="9"/><rect x="63" y="36" width="9" height="9"/><rect x="63" y="45" width="9" height="9"/><rect x="63" y="54" width="9" height="9"/><rect x="81" y="18" width="9" height="9"/><rect x="90" y="18" width="9" height="9"/><rect x="99" y="18" width="9" height="9"/><rect x="108" y="18" width="9" height="9"/><rect x="117" y="18" width="9" height="9"/><rect x="81" y="27" width="9" height="9"/><rect x="126" y="27" width="9" height="9"/><rect x="81" y="36" width="9" height="9"/><rect x="126" y="36" width="9" height="9"/><rect x="81" y="45" width="9" height="9"/><rect x="126" y="45" width="9" height="9"/><rect x="81" y="54" width="9" height="9"/><rect x="126" y="54" width="9" height="9"/></svg>,<br />start the <span class="serif">convo</span>,<br /><span class="nudge">find your <span class="script">rice plug</span></span></h1></div></div>
+  <div class="layer strength"><div class="glass"><h1>Drop a <svg class="pixel" width="135" height="81" viewBox="0 0 135 81" fill="#f2e15a" aria-label="pin"><rect x="0" y="18" width="9" height="9"/><rect x="9" y="18" width="9" height="9"/><rect x="18" y="18" width="9" height="9"/><rect x="27" y="18" width="9" height="9"/><rect x="36" y="18" width="9" height="9"/><rect x="0" y="27" width="9" height="9"/><rect x="45" y="27" width="9" height="9"/><rect x="0" y="36" width="9" height="9"/><rect x="45" y="36" width="9" height="9"/><rect x="0" y="45" width="9" height="9"/><rect x="45" y="45" width="9" height="9"/><rect x="0" y="54" width="9" height="9"/><rect x="9" y="54" width="9" height="9"/><rect x="18" y="54" width="9" height="9"/><rect x="27" y="54" width="9" height="9"/><rect x="36" y="54" width="9" height="9"/><rect x="0" y="63" width="9" height="9"/><rect x="0" y="72" width="9" height="9"/><rect x="63" y="0" width="9" height="9"/><rect x="63" y="18" width="9" height="9"/><rect x="63" y="27" width="9" height="9"/><rect x="63" y="36" width="9" height="9"/><rect x="63" y="45" width="9" height="9"/><rect x="63" y="54" width="9" height="9"/><rect x="81" y="18" width="9" height="9"/><rect x="90" y="18" width="9" height="9"/><rect x="99" y="18" width="9" height="9"/><rect x="108" y="18" width="9" height="9"/><rect x="117" y="18" width="9" height="9"/><rect x="81" y="27" width="9" height="9"/><rect x="126" y="27" width="9" height="9"/><rect x="81" y="36" width="9" height="9"/><rect x="126" y="36" width="9" height="9"/><rect x="81" y="45" width="9" height="9"/><rect x="126" y="45" width="9" height="9"/><rect x="81" y="54" width="9" height="9"/><rect x="126" y="54" width="9" height="9"/></svg>,<br />start the <span class="serif">convo</span>,<br /><span class="nudge">find your <span class="script">rice plug</span></span></h1></div></div>
+</body>
+</html>
