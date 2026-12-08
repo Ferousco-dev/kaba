@@ -16,7 +16,8 @@ export default defineConfig(({ command, mode }) => {
     server: {
       port: 5173,
       strictPort: true,
-      proxy: { "/api": { target: "http://localhost:8787", changeOrigin: false } },
+      // changeOrigin: Wrangler rewrites an Origin that matches the Host to the live domain.
+      proxy: { "/api": { target: "http://localhost:8787", changeOrigin: true } },
     },
     build: { outDir: "dist", assetsDir: "assets", sourcemap: false },
   };

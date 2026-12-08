@@ -18,7 +18,7 @@ const MAX_BATCHES = 20;
  */
 export const UPLOAD_GRACE_MS = 2 * 60 * 1000;
 
-type Expired = { id: string | number; photo_key: string | null; thumb_key: string | null };
+type Expired = { id: string | number; photo_key: string | null; thumb_key: string | null; card_key: string | null };
 
 type Target = {
   name: "listings" | "uploads";
@@ -30,13 +30,13 @@ type Target = {
 const TARGETS: Target[] = [
   {
     name: "listings",
-    select: "SELECT id, photo_key, thumb_key FROM listings WHERE expires_at <= ?1 ORDER BY expires_at LIMIT ?2",
+    select: "SELECT id, photo_key, thumb_key, 'cards/' || share_token AS card_key FROM listings WHERE expires_at <= ?1 ORDER BY expires_at LIMIT ?2",
     remove: (ids) => `DELETE FROM listings WHERE expires_at <= ?1 AND id IN (${ids.map((_, i) => `?${i + 2}`).join(", ")})`,
     cutoff: (now) => now,
   },
   {
     name: "uploads",
-    select: "SELECT id, photo_key, thumb_key FROM uploads WHERE expires_at <= ?1 ORDER BY expires_at LIMIT ?2",
+    select: "SELECT id, photo_key, thumb_key, NULL AS card_key FROM uploads WHERE expires_at <= ?1 ORDER BY expires_at LIMIT ?2",
     remove: (ids) => `DELETE FROM uploads WHERE expires_at <= ?1 AND id IN (${ids.map((_, i) => `?${i + 2}`).join(", ")})`,
     cutoff: (now) => now - UPLOAD_GRACE_MS,
   },
@@ -51,7 +51,7 @@ async function sweep(deps: AppDeps, target: Target, cutoff: number): Promise<{ r
     if (results.length === 0) break;
 
     try {
-      const keys = results.flatMap((row) => [row.photo_key, row.thumb_key]).filter((key): key is string => key !== null);
+      const keys = results.flatMap((row) => [row.photo_key, row.thumb_key, row.card_key]).filter((key): key is string => key !== null);
       if (keys.length > 0) await deps.photos.remove(keys);
     } catch (err) {
       logError("expiration", `could not remove ${target.name} photos`, err, { count: results.length });

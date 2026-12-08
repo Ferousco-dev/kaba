@@ -31,6 +31,8 @@ The data is small, short-lived and read by area. D1 sits next to the Worker with
 | GET | `/api/listings/:token` | One place. |
 | GET | `/p/:token` | A shared place: the app page with that place's note, time left and photo filled into the link preview tags. |
 | GET | `/api/listings/:token/photo?size=thumb|full` | The photo. |
+| PUT | `/api/listings/:token/card` | The share card, from the visitor who added the place, within 10 minutes. |
+| GET | `/api/listings/:token/card` | The share card, for link previews. |
 | GET | `/api/music/:id` | A song. The site asks for it in 512 KB Range pieces; no Range gets the whole file. |
 
 Errors are `{ ok: false, error, message, requestId }` with codes in `src/worker/modules/shared/errors.ts`.
@@ -57,7 +59,11 @@ Colours and font from open-circle (dark blue-tinted neutrals, sky accent `#A4CAF
 
 ## Share links
 
-Sharing a place gives `/p/<token>`. The Worker fetches the built `index.html` through the `ASSETS` binding and fills in the title, description and image tags for that place, so WhatsApp and others show the note ("Food dey Road 2 side, rush go"), the minutes left, and the place's photo when it has one. An ended place still opens the app, with a "This rice spot don finish" preview. The page's security policy is set in `src/worker/modules/share/routes.ts` and must match `public/_headers`; `npm run check` compares them.
+Sharing a place gives `/p/<token>`. The Worker fetches the built `index.html` through the `ASSETS` binding and fills in the title, description and image tags for that place. The title names the nearest campus spot, "Plug dey at Senate Building" (within 60 m) or "Plug dey near ..." (within 350 m), from the list in `src/shared/campus.ts`. The description has the note and the minutes left. An ended place still opens the app, with a "This rice spot don finish" preview.
+
+The preview picture is the place's share card: right after adding a pin, the phone draws "Plug dey at ..." on `public/og-card-bg.jpg` (`src/web/share/card.ts`) and sends it once to `PUT /api/listings/:token/card`. Only the visitor who added the pin can do that, within 10 minutes, with a real JPEG or WebP under 250 KB. It is stored in R2 as `cards/<token>` and removed with the pin. Without a card the preview uses the photo, then the main picture. `npm run og` renders both the main picture and the card background from `docs/og.html`.
+
+The page's security policy is set in `src/worker/modules/share/routes.ts` and must match `public/_headers`; `npm run check` compares them.
 
 ## Map start
 

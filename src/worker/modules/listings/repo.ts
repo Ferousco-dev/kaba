@@ -109,3 +109,13 @@ export async function findActiveInArea(db: D1Database, area: Area, now: number, 
     .all<PublicRow>();
   return results.map(toPublic);
 }
+
+export type CreatorRow = { creator_hash: string; created_at: number; expires_at: number };
+
+/** Who added an active listing and when, to check a share card upload. */
+export async function findActiveCreator(db: D1Database, token: string, now: number): Promise<CreatorRow | null> {
+  return db
+    .prepare("SELECT creator_hash, created_at, expires_at FROM listings WHERE share_token = ?1 AND expires_at > ?2")
+    .bind(token, now)
+    .first<CreatorRow>();
+}

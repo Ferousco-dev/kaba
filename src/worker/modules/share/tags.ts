@@ -1,17 +1,20 @@
 import type { PublicListing } from "../../../shared/api.ts";
+import { plugTitle } from "../../../shared/campus.ts";
 
 export type ShareTags = { title: string; description: string; url: string; image: string; imageAlt: string; photo: boolean };
 
-const TITLE_MAX = 70;
-const FALLBACK_TITLE = "Rice dey share for OAU convo";
+const NOTE_MAX = 90;
 
 function clip(text: string, max: number): string {
   const oneLine = text.replace(/\s+/g, " ").trim();
   return oneLine.length <= max ? oneLine : `${oneLine.slice(0, max - 1).trimEnd()}…`;
 }
 
-/** What a shared link shows in WhatsApp, X and others: the place's own note, time left and photo. */
-export function shareTags(origin: string, token: string, listing: PublicListing | null, now: number): ShareTags {
+/**
+ * What a shared link shows in WhatsApp, X and others: "Plug dey at Senate Building", the note
+ * and time left, and the pin's share card (or its photo, or the main picture).
+ */
+export function shareTags(origin: string, token: string, listing: PublicListing | null, now: number, card = false): ShareTags {
   const url = `${origin}/p/${token}`;
   const fallbackImage = `${origin}/og-image.png`;
   if (!listing) {
@@ -25,10 +28,15 @@ export function shareTags(origin: string, token: string, listing: PublicListing 
     };
   }
   const minutesLeft = Math.max(1, Math.ceil((listing.expiresAt - now) / 60_000));
-  const title = listing.note ? clip(listing.note, TITLE_MAX) : FALLBACK_TITLE;
+  const title = plugTitle(listing.latitude, listing.longitude);
+  const note = listing.note ? `"${clip(listing.note, NOTE_MAX)}" ` : "";
+  const description = `${note}Gone in ${minutesLeft} min. Tap to see the spot on the map.`;
+  if (card) {
+    return { title, description, url, image: `${origin}/api/listings/${token}/card`, imageAlt: title, photo: false };
+  }
   return {
     title,
-    description: `Gone in ${minutesLeft} min. Tap to see the spot on the map.`,
+    description,
     url,
     image: listing.hasPhoto ? `${origin}/api/listings/${token}/photo?size=full` : fallbackImage,
     imageAlt: listing.hasPhoto ? `Photo of the spot: ${title}` : "Drop a pin, start the convo, find your rice plug.",

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Shared links now show where the plug is: "Plug dey at Senate Building", with a picture of the same words, the note, and the minutes left.
+- Fixed adding places on the local dev site, which Wrangler had started refusing.
+
 - Music works on the live site. Songs are half the size and much softer, download in small pieces that retry on weak signal, and are kept on the phone after the first play.
 - The map shows up faster on slow phones: about 2.3 s instead of 3.4 s in a low-end phone test.
 

@@ -35,11 +35,14 @@
     .patch { position: absolute; border-radius: 50%; filter: blur(7px); }
     .glass { position: absolute; inset: 0; filter: blur(9px); opacity: .45; }
     .glass h1 { top: 168px; }
+    .blank h1 { visibility: hidden; }
     body.debug .card { outline: none; }
     body.debug .layer.card { opacity: .7; }
   </style>
 </head>
 <body>
+  <!-- og.html#blank hides the words, for the per-place share card background. -->
+  <script>if (location.hash === "#blank") document.documentElement.classList.add("blank");</script>
   <div class="cover"></div>
   <h1>Drop a <svg class="pixel" width="135" height="81" viewBox="0 0 135 81" fill="#f2e15a" aria-label="pin"><rect x="0" y="18" width="9" height="9"/><rect x="9" y="18" width="9" height="9"/><rect x="18" y="18" width="9" height="9"/><rect x="27" y="18" width="9" height="9"/><rect x="36" y="18" width="9" height="9"/><rect x="0" y="27" width="9" height="9"/><rect x="45" y="27" width="9" height="9"/><rect x="0" y="36" width="9" height="9"/><rect x="45" y="36" width="9" height="9"/><rect x="0" y="45" width="9" height="9"/><rect x="45" y="45" width="9" height="9"/><rect x="0" y="54" width="9" height="9"/><rect x="9" y="54" width="9" height="9"/><rect x="18" y="54" width="9" height="9"/><rect x="27" y="54" width="9" height="9"/><rect x="36" y="54" width="9" height="9"/><rect x="0" y="63" width="9" height="9"/><rect x="0" y="72" width="9" height="9"/><rect x="63" y="0" width="9" height="9"/><rect x="63" y="18" width="9" height="9"/><rect x="63" y="27" width="9" height="9"/><rect x="63" y="36" width="9" height="9"/><rect x="63" y="45" width="9" height="9"/><rect x="63" y="54" width="9" height="9"/><rect x="81" y="18" width="9" height="9"/><rect x="90" y="18" width="9" height="9"/><rect x="99" y="18" width="9" height="9"/><rect x="108" y="18" width="9" height="9"/><rect x="117" y="18" width="9" height="9"/><rect x="81" y="27" width="9" height="9"/><rect x="126" y="27" width="9" height="9"/><rect x="81" y="36" width="9" height="9"/><rect x="126" y="36" width="9" height="9"/><rect x="81" y="45" width="9" height="9"/><rect x="126" y="45" width="9" height="9"/><rect x="81" y="54" width="9" height="9"/><rect x="126" y="54" width="9" height="9"/></svg>,<br />start the <span class="serif">convo</span>,<br /><span class="nudge">find your <span class="script">rice plug</span></span></h1>
   <div class="layer card strength"></div>

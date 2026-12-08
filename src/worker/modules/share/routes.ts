@@ -3,6 +3,7 @@ import { TOKEN_PATTERN } from "../shared/crypto.ts";
 import type { AppEnv } from "../shared/deps.ts";
 import { rateLimit } from "../shared/http.ts";
 import { findActive } from "../listings/repo.ts";
+import { hasCard } from "./card.ts";
 import { shareTags, withShareTags } from "./tags.ts";
 
 /** Keep in step with public/_headers (the check script compares them). */
@@ -21,7 +22,8 @@ shareRoutes.get("/p/:token", rateLimit((l) => l.read), async (c) => {
   const listing = TOKEN_PATTERN.test(token) ? await findActive(deps.db, token, deps.now()) : null;
 
   const page = await deps.assets.fetch(new Request(new URL("/", c.req.url)));
-  const html = withShareTags(await page.text(), shareTags(deps.appOrigin, token, listing, deps.now()));
+  const card = listing ? await hasCard(deps, token) : false;
+  const html = withShareTags(await page.text(), shareTags(deps.appOrigin, token, listing, deps.now(), card));
 
   c.header("Content-Type", "text/html; charset=utf-8");
   c.header("Cache-Control", "no-cache");
