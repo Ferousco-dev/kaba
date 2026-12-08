@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- More generous limits, since many phones on mobile data share one address: 20 adds, 600 reads and 1,200 photo or music pieces a minute, and up to 25 places an hour per person.
+
 - Google Maps is now the main map, with OpenStreetMap and then OSM France as fallbacks. A button under the locate button switches between the map and satellite view.
 - Live at https://kaba.appmd.dev. The project, Worker, database and photo bucket are all named kaba. A build stops if VITE_SITE_URL isn't set, so share previews never point at localhost.
 

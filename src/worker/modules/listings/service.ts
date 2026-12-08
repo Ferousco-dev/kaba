@@ -10,7 +10,7 @@ import { deleteUpload, findOpenUpload, type UploadRow } from "../uploads/repo.ts
 import { parseNote } from "./note.ts";
 import { countActiveForVisitor, findActive, findActiveInArea, findActivePhotos, publishWithoutPhoto, publishWithUpload } from "./repo.ts";
 
-export const MAX_LISTINGS_PER_VISITOR = 10;
+export const MAX_LISTINGS_PER_VISITOR = 25;
 export const MAX_ACTIVE_LISTINGS = 20_000;
 const PHOTO_CACHE_MAX_SECONDS = 600;
 

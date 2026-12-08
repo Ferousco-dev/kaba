@@ -37,7 +37,7 @@ Errors are `{ ok: false, error, message, requestId }` with codes in `src/worker/
 
 ## Limits
 
-10 places an hour per visitor, 20,000 live in all, 3 open uploads per visitor. Photos at most 800 KB (1600px), thumbnails 80 KB (400px), WebP or JPEG. Notes up to 280 characters. Rate limits: 6 adds, 120 reads, 300 photo or music pieces per minute.
+25 places an hour per visitor, 20,000 live in all, 3 open uploads per visitor. Photos at most 800 KB (1600px), thumbnails 80 KB (400px), WebP or JPEG. Notes up to 280 characters. Rate limits per visitor, per minute: 20 adds, 600 reads, 1,200 photo or music pieces. Generous on purpose: on mobile data many phones can share one address.
 
 ## Costs
 

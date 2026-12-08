@@ -70,7 +70,7 @@ The rules for everyone who works on this project: people and coding agents alike
 - **SEC-2** Never trust the frontend. Expiry, caps, sizes and photo types are decided on the server.
 - **SEC-3** Every POST/PUT has a same-origin check, a rate limit and a body size limit. No CORS on the API.
 - **SEC-4** A place is gone the moment `expires_at` passes. Every read of `listings` filters `expires_at > now`; the cleanup job only tidies up. **(checked)**
-- **SEC-5** Caps (10 places an hour per visitor, 20,000 live in all) are enforced inside the INSERT, so parallel requests can't slip past.
+- **SEC-5** Caps (25 places an hour per visitor, 20,000 live in all) are enforced inside the INSERT, so parallel requests can't slip past.
 - **SEC-6** Visitors are identified only by an HMAC of their IP with `IP_HASH_SECRET`. Raw IPs are never stored or logged.
 - **SEC-7** Photos: signed size and type on upload, magic bytes checked before publishing, re-encoded in the browser (strips location data). Cache lifetimes never run past expiry.
 - **SEC-8** Text people write is never rendered as HTML, and strings never run as code. **(checked)**
