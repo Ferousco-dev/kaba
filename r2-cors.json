@@ -2,7 +2,7 @@
   "rules": [
     {
       "allowed": {
-        "origins": ["https://YOUR-DOMAIN"],
+        "origins": ["https://kaba.appmd.dev"],
         "methods": ["PUT"],
         "headers": ["content-type"]
       },

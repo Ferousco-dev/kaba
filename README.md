@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Ferousco-dev/convo/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Ferousco-dev/convo/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Ferousco-dev/kaba/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Ferousco-dev/kaba/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black">
   <img alt="Vite" src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white">

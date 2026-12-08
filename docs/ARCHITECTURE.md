@@ -50,7 +50,7 @@ Colours and font from open-circle (dark blue-tinted neutrals, sky accent `#A4CAF
 ## Deploy
 
 1. `wrangler d1 create convo` and put the id in `wrangler.jsonc`.
-2. `wrangler r2 bucket create convo-photos`, then edit `r2-cors.json` with your domain and run `wrangler r2 bucket cors set convo-photos --file r2-cors.json`.
+2. `wrangler r2 bucket create kaba-photos`, then run `wrangler r2 bucket cors set kaba-photos --file r2-cors.json`.
 3. Add an R2 lifecycle rule deleting `photos/` after 1 day, as a backstop for cleanup.
 4. Create an R2 API token (object read and write on that bucket). Set `R2_ACCOUNT_ID` and `APP_ORIGIN` in `wrangler.jsonc`, and secrets with `wrangler secret put IP_HASH_SECRET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`.
 5. `npm run db:migrate:remote`, `npm run music:upload -- ~/Downloads --remote`, then `npm run deploy`.

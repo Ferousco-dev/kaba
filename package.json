@@ -1,5 +1,5 @@
 {
-  "name": "convo",
+  "name": "kaba",
   "private": true,
   "license": "MIT",
   "version": "0.1.0",
@@ -10,8 +10,8 @@
     "check": "npm run typecheck && node scripts/check.ts",
     "test": "node --test --test-concurrency=1 \"src/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "types": "wrangler types --strict-vars=false src/worker/worker-configuration.d.ts",
-    "db:migrate:local": "wrangler d1 migrations apply convo --local",
-    "db:migrate:remote": "wrangler d1 migrations apply convo --remote",
+    "db:migrate:local": "wrangler d1 migrations apply kaba --local",
+    "db:migrate:remote": "wrangler d1 migrations apply kaba --remote",
     "deploy": "npm run build && wrangler deploy",
     "prepare": "git config core.hooksPath .githooks || true",
     "typecheck": "tsc -p tsconfig.json && tsc -p src/worker/tsconfig.json && tsc -p src/web/tsconfig.json && tsc -p src/web/tsconfig.test.json",

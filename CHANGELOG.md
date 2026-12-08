@@ -3,7 +3,7 @@
 ## Unreleased
 
 - Google Maps is now the main map, with OpenStreetMap and then OSM France as fallbacks. A button under the locate button switches between the map and satellite view.
-- The live address is https://kaba.appmd.dev. A build stops if VITE_SITE_URL isn't set, so share previews never point at localhost.
+- Live at https://kaba.appmd.dev. The project, Worker, database and photo bucket are all named kaba. A build stops if VITE_SITE_URL isn't set, so share previews never point at localhost.
 
 - Backup map: if OpenStreetMap's tiles keep failing, the map switches to OpenStreetMap France's tiles by itself.
 
