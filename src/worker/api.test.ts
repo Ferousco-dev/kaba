@@ -5,7 +5,6 @@ import { LISTING_LIFETIME_MS } from "../shared/limits.ts";
 import { createApp } from "./app.ts";
 import { runCleanup, UPLOAD_GRACE_MS } from "./modules/expiration/cleanup.ts";
 import { MAX_LISTINGS_PER_VISITOR } from "./modules/listings/service.ts";
-import { MUSIC_CHUNK_BYTES } from "./modules/music/routes.ts";
 import { UPLOAD_WINDOW_MS } from "./modules/uploads/service.ts";
 import { jpegBytes, TEST_ORIGIN, testDeps, type TestDeps, webpBytes } from "./test-support/fakes.ts";
 
@@ -364,17 +363,22 @@ test("places without photos are cleaned up too", async () => {
   assert.equal((await runCleanup(h.deps)).listings, 1);
 });
 
-test("music streams in pieces with range requests", async () => {
+test("a song downloads whole, and range requests still work", async () => {
   const h = setup();
   const song = new Uint8Array(1_200_000).map((_, i) => i % 251);
   await h.deps.photos.put("music/appreciation.mp3", song.buffer as ArrayBuffer, "audio/mpeg");
 
+  const whole = await h.call("/api/music/appreciation");
+  assert.equal(whole.status, 200);
+  assert.equal(whole.headers.get("content-length"), "1200000");
+  assert.equal(whole.headers.get("content-type"), "audio/mpeg");
+  assert.match(whole.headers.get("cache-control") ?? "", /max-age=604800/);
+  assert.deepEqual(new Uint8Array(await whole.arrayBuffer()), song);
+
   const first = await h.call("/api/music/appreciation", { headers: { range: "bytes=0-" } });
   assert.equal(first.status, 206);
-  assert.equal(first.headers.get("content-range"), `bytes 0-${MUSIC_CHUNK_BYTES - 1}/1200000`);
-  assert.equal((await first.arrayBuffer()).byteLength, MUSIC_CHUNK_BYTES);
+  assert.equal(first.headers.get("content-range"), "bytes 0-1199999/1200000");
   assert.equal(first.headers.get("accept-ranges"), "bytes");
-  assert.equal(first.headers.get("content-type"), "audio/mpeg");
 
   const last = await h.call("/api/music/appreciation", { headers: { range: "bytes=1199990-" } });
   assert.equal(last.headers.get("content-range"), "bytes 1199990-1199999/1200000");

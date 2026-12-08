@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Music works on the live site. Songs are half the size and much softer, download in small pieces that retry on weak signal, and are kept on the phone after the first play.
+- The map shows up faster on slow phones: about 2.3 s instead of 3.4 s in a low-end phone test.
+
 - More generous limits, since many phones on mobile data share one address: 20 adds, 600 reads and 1,200 photo or music pieces a minute, and up to 25 places an hour per person.
 
 - Google Maps is now the main map, with OpenStreetMap and then OSM France as fallbacks. A button under the locate button switches between the map and satellite view.

@@ -7,7 +7,7 @@ import { shareTags, withShareTags } from "./tags.ts";
 
 /** Keep in step with public/_headers (the check script compares them). */
 export const PAGE_CSP =
-  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://tile.googleapis.com; font-src 'self'; media-src 'self'; connect-src 'self' https://*.r2.cloudflarestorage.com https://tile.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
+  "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.fr https://tile.googleapis.com; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://*.r2.cloudflarestorage.com https://tile.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'";
 
 export const shareRoutes = new Hono<AppEnv>();
 

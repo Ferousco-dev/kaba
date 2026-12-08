@@ -16,6 +16,7 @@
     "prepare": "git config core.hooksPath .githooks || true",
     "typecheck": "tsc -p tsconfig.json && tsc -p src/worker/tsconfig.json && tsc -p src/web/tsconfig.json && tsc -p src/web/tsconfig.test.json",
     "dev:api": "mkdir -p dist && wrangler dev --port 8787 --test-scheduled",
+    "music:prepare": "sh scripts/prepare-music.sh",
     "music:upload": "sh scripts/upload-music.sh",
     "og": "sh scripts/render-og.sh"
   },

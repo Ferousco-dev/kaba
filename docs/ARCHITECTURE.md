@@ -31,7 +31,7 @@ The data is small, short-lived and read by area. D1 sits next to the Worker with
 | GET | `/api/listings/:token` | One place. |
 | GET | `/p/:token` | A shared place: the app page with that place's note, time left and photo filled into the link preview tags. |
 | GET | `/api/listings/:token/photo?size=thumb|full` | The photo. |
-| GET | `/api/music/:id` | A song, in Range pieces of at most 512 KB. |
+| GET | `/api/music/:id` | A song. The site asks for it in 512 KB Range pieces; no Range gets the whole file. |
 
 Errors are `{ ok: false, error, message, requestId }` with codes in `src/worker/modules/shared/errors.ts`.
 
@@ -74,3 +74,9 @@ Google's rules we follow (`src/web/map/google.ts`): the credit line shows "Googl
 ## Live address
 
 The site lives at https://kaba.appmd.dev. That's `APP_ORIGIN` in `wrangler.jsonc` and `VITE_SITE_URL` in `.env` (and in CI). Locally, `.dev.vars` sets `APP_ORIGIN=http://localhost:5173`, which local photo uploads need.
+
+## Music and speed
+
+Songs are prepared with `npm run music:prepare` (mono 64 kbps, soft even loudness, about 3 MB each) and uploaded with `npm run music:upload`. The player downloads the song in 512 KB pieces, retrying a failed piece on its own, then plays it from memory and keeps it in the browser's Cache Storage, so a second visit uses no data. Only the song about to play is downloaded.
+
+Speed on a low-end phone (Chrome with 6x slower CPU and slow 4G, December 2026): first content in 2.3 s, opening a sheet in under 60 ms, about 4 MB of memory. The page connects to the map servers early (`preconnect` in `index.html`). Almost all the JavaScript is React and Leaflet; our own code is about 70 KB before compression.
