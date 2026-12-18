@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Removed encoded code a stolen login force-pushed into the build and script files.
 - Shared links now show where the plug is: "Plug dey at Senate Building", with a picture of the same words, the note, and the minutes left.
 - Fixed adding places on the local dev site, which Wrangler had started refusing.
 
